@@ -19,7 +19,7 @@ for row in games('../docs/replays/2026-12-15-1'):
     break
 ```
 
-Games that also stand in [ranked-games](https://github.com/OpenTagGames/ranked-games) have the same number here, and players have the same lasting number. **The number stands beside the name here, so these files name the players of ranked-games, which has no names of its own.** Chat, account numbers and session numbers are not in here.
+Games that also stand in [ranked-games](https://github.com/OpenTagGames/ranked-games) have the same number here, and players have the same lasting number. Both show the players' names. Chat, account numbers and session numbers are not in here.
 
 ## Taking your name out
 
