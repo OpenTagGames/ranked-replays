@@ -1,0 +1,2 @@
+# Lasting numbers of players who asked for their name to be taken out, one a line.
+# tools/make.mjs then writes "Player <number>" in place of the name everywhere.
