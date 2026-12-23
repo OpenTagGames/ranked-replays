@@ -2,6 +2,8 @@
 
 Real ranked games of the classic flag game that you can watch, study and train on: every position, speed and key, with names, ratings and scores.
 
+**[How many are ready, and download](https://opentaggames.github.io/ranked-replays/)**
+
 **[Watch one](https://opentaggames.github.io/replay-viewer/)**: type a name, see all games of that player, watch them or download one or all, also in the game's own file format.
 
 | Where | What |
@@ -19,7 +21,13 @@ for row in games('../docs/replays/2026-12-15-1'):
     break
 ```
 
-Games that also stand in [ranked-games](https://github.com/OpenTagGames/ranked-games) have the same number here, and players have the same lasting number. Both show the players' names. Chat, account numbers and session numbers are not in here.
+Games that also stand in [ranked-games](https://github.com/OpenTagGames/ranked-games) have the same number here, and players have the same lasting number. Both collections have the players' names. Chat, account numbers and session numbers are not in here.
+
+## Download everything
+
+The [page](https://opentaggames.github.io/ranked-replays/) has one button for it. With git: `git clone --depth 1 https://github.com/OpenTagGames/ranked-replays.git`, and later `git pull` for the new packs. Packs that are out stay as they are.
+
+`python3 tools/fetch.py` unpacks the packs into one replay file a game, in the game's own file format (`--player "name"`, `--month 2026-12`).
 
 ## Taking your name out
 
