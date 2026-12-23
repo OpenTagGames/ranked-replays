@@ -8,7 +8,7 @@ Real ranked games of the classic flag game that you can watch, study and train o
 
 | Where | What |
 |---|---|
-| `docs/replays/` | 82 games from 2026-12-15 to 2026-12-15, packs of up to 100, about 80 kB a game |
+| `docs/replays/` | 820 games from 2026-12-11 to 2026-12-15, packs of up to 100, about 80 kB a game |
 | [FORMAT.md](FORMAT.md) | the format on one page, and what was taken out |
 | `tools/replay.py` | reads the packs in Python, nothing to install |
 | `docs/lib/replay.js` | the same for a page or Node |
