@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranked replays</title>
-<meta name="description" content="Full replays of ranked games of the classic flag game, to watch and to download.">
+<meta name="description" content="All ranked games of the classic flag game as full replays, one zip for each month.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff6a6a'/%3E%3Cpath d='M13 10l9 6-9 6z' fill='%230e1114'/%3E%3C/svg%3E">
 <style>
 :root { color-scheme: dark; --back: #0e1114; --card: #191e23; --line: #2c343b; --text: #eef2f4; --soft: #a9b4bc; --main: #f2b84b; }
@@ -19,91 +19,49 @@ progress { width: 100%; height: 18px; margin: 12px 0; accent-color: var(--main);
 .go, button { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; font: inherit; color: var(--text); background: #28313a; border: 1px solid #44505a; border-radius: 10px; cursor: pointer; text-decoration: none; }
 button.main { background: var(--main); border-color: var(--main); color: #1c1404; font-weight: 700; } button:disabled { opacity: .5; cursor: default; }
 .pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-pre { margin: 8px 0 16px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-size: 14px; }
+pre { margin: 8px 0 16px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
 .wide { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+select { min-height: 48px; max-width: 100%; padding: 8px 12px; font: inherit; color: var(--text); background: #28313a; border: 1px solid #44505a; border-radius: 10px; }
 summary { cursor: pointer; min-height: 44px; }
 footer { font-size: 15px; color: var(--soft); }
+#pages { display: flex; flex-wrap: wrap; gap: 0 20px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; } #pages a { color: var(--soft); padding: 10px 0; } #pages [aria-current] { color: var(--text); }
+td .go { min-height: 44px; } td:last-child { text-align: right; padding-right: 0; } th, td { padding-right: 10px; } section p + p { margin-top: 10px; } .wide + p { margin-top: 14px; } @media (max-width: 480px) { td:first-child { white-space: normal; } td .go { padding: 8px 10px; } }
 </style>
 <div class="bar"><h1>Ranked replays</h1><a href="https://github.com/OpenTagGames/ranked-replays"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>Code on GitHub</a></div>
 <main>
   <section>
-    <p class="big" id="ready" role="status">Loading.</p>
-    <progress id="bar" max="1" value="0" aria-label="Replays ready"></progress>
-    <p class="soft" id="days"></p>
-    <div class="pick"><a class="go" href="../replay-viewer/#find">Find a player's games</a></div>
-    <p class="soft">In the viewer, type a name and choose "Find". "Download all of them" saves that player's games as one zip.</p>
-  </section>
-  <section id="all" hidden>
-    <h2>Download everything</h2>
-    <p id="sum"></p>
-    <div class="pick"><button class="main" id="save">Download everything</button><button id="stop" hidden>Stop</button><button id="again" hidden>Save all again</button></div>
-    <p class="soft" id="how"></p>
-    <p id="said" role="status"></p>
-  </section>
-  <section>
-    <h2>With git</h2>
-    <pre>git clone --depth 1 https://github.com/OpenTagGames/ranked-replays.git</pre>
-    <p class="soft">Later, "git pull" brings only the new packs. Packs that are out stay as they are.</p>
-  </section>
-  <section>
-    <h2>As single replay files</h2>
-    <p>This Python script loads all packs and unpacks them into one replay file a game, in the game's own file format. The viewer opens them. It needs no packages.</p>
-    <pre>curl -O https://opentaggames.github.io/ranked-replays/fetch.py
-curl -O https://opentaggames.github.io/ranked-replays/replay.py
-python3 fetch.py</pre>
-    <p class="soft">Run it again to get what is new. <code>--player "name"</code> takes one player's games, <code>--month 2026-12</code> one month.</p>
+    <h2>Download the replays</h2>
+    <p>These are all 71,557 ranked games from 7 March to 15 December 2026, 5.44 GB in all. There is one zip for each month.</p>
+    <div class="wide"><table id="months"><thead><tr><th>Month</th><th>Games</th><th>Size</th><th></th></tr></thead><tbody>
+      <tr><td>March 2026</td><td>6,464</td><td>489 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-03/ranked-replays-2026-03.zip" aria-label="Download March 2026">Download</a></td></tr>
+      <tr><td>April 2026</td><td>6,960</td><td>531 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-04/ranked-replays-2026-04.zip" aria-label="Download April 2026">Download</a></td></tr>
+      <tr><td>May 2026</td><td>7,832</td><td>597 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-05/ranked-replays-2026-05.zip" aria-label="Download May 2026">Download</a></td></tr>
+      <tr><td>June 2026</td><td>7,846</td><td>595 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-06/ranked-replays-2026-06.zip" aria-label="Download June 2026">Download</a></td></tr>
+      <tr><td>July 2026</td><td>7,534</td><td>579 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-07/ranked-replays-2026-07.zip" aria-label="Download July 2026">Download</a></td></tr>
+      <tr><td>August 2026</td><td>9,581</td><td>729 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-08/ranked-replays-2026-08.zip" aria-label="Download August 2026">Download</a></td></tr>
+      <tr><td>September 2026</td><td>8,953</td><td>679 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-09/ranked-replays-2026-09.zip" aria-label="Download September 2026">Download</a></td></tr>
+      <tr><td>October 2026</td><td>7,176</td><td>544 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-10/ranked-replays-2026-10.zip" aria-label="Download October 2026">Download</a></td></tr>
+      <tr><td>November 2026</td><td>5,892</td><td>443 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-11/ranked-replays-2026-11.zip" aria-label="Download November 2026">Download</a></td></tr>
+      <tr><td>December 2026 (so far)</td><td>3,319</td><td>251 MB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/replays-2026-12/ranked-replays-2026-12.zip" aria-label="Download December 2026">Download</a></td></tr>
+    </tbody></table></div>
+    <p>Unpack the zip, open the <a href="../replay-viewer/">replay viewer</a> and drop any game from the folder "replays" on it to watch it.</p>
+    <p>Look for a game or a player: <a href="https://github.com/OpenTagGames/ranked-replays/releases/download/all-games/ranked-replays-all-games.csv">the table of all games</a> (15 MB, CSV) opens in any spreadsheet and says which zip and file each game is in.</p>
+    <p>Only your own games: run <code>python3 games.py --player "your name"</code> in the unpacked folder. To search several zips at once, put <a href="games.py" download>games.py</a> beside them and run the same line there.</p>
   </section>
   <section>
-    <details><summary>Single packs</summary><div class="wide"><table id="packs"><thead><tr><th>Month</th><th>Days</th><th>Games</th><th>Size</th><th>Files</th></tr></thead><tbody></tbody></table></div></details>
+    <h2>Everything with one command</h2>
+    <p>This works on a Mac and on Linux. If it stops, run it again and it goes on from there.</p>
+    <pre>for m in 2026-03 2026-04 2026-05 2026-06 2026-07 2026-08 2026-09 2026-10 2026-11 2026-12; do curl -fL -C - -O https://github.com/OpenTagGames/ranked-replays/releases/download/replays-$m/ranked-replays-$m.zip; done</pre>
+  </section>
+  <section>
+    <h2>Watch without a download</h2>
+    <p>The replay viewer can also <a href="../replay-viewer/#find">find games by player name</a>. That search has 820 games from 11 to 15 December 2026.</p>
+  </section>
+  <section>
+    <h2>For your own programs</h2>
+    <p>Each game is one .rrp file with every position, speed and key. The zip has <code>replay.py</code>, which reads it in Python without other packages. The <a href="https://github.com/OpenTagGames/ranked-replays/blob/main/FORMAT.md">format</a> is explained on one page.</p>
   </section>
   <footer>CC BY 4.0 as far as it is ours. Chat and account numbers are not in here. An unofficial fan project, not made by the makers of the game.</footer>
+  <footer id="pages"><a href="https://opentaggames.github.io/map-finder/">Map finder</a> <a href="https://classic-map-editor.pages.dev">Map editor</a> <a href="https://opentaggames.github.io/flag-texture-packs/">Texture packs</a> <a href="https://opentaggames.github.io/ranked-games/">Ranked games</a> <a aria-current="page">Ranked replays</a> <a href="https://opentaggames.github.io/replay-viewer/">Replay viewer</a> <a href="https://opentaggames.github.io/rolling-flags/">Rolling flags in TypeScript</a> <a href="https://opentaggames.github.io/rolling-flags-rs/">Rolling flags in Rust</a> <a href="https://github.com/OpenTagGames">Code on GitHub</a></footer>
 </main>
-<script type="module">
-const $ = (id) => document.getElementById(id), num = (n) => n.toLocaleString('en');
-const day = (d) => new Date(`${d}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const size = (b) => (b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${(b / 1e6).toFixed(1)} MB`);
-let set = null;
-try { const r = await fetch('set.json', { cache: 'no-cache' }); if (r.ok) set = await r.json(); } catch {}
-if (!set) $('ready').textContent = 'The numbers could not be loaded. Please load the page again.';
-else {
-  const files = set.packs.flatMap((p) => [{ name: `${p.name}.rrp`, bytes: p.bytes }, { name: `${p.name}.rrp.json`, bytes: p.list }]), total = files.reduce((s, f) => s + f.bytes, 0);
-  $('ready').textContent = `${num(set.games)} of ${num(set.total)} replays are ready`; $('bar').max = set.total; $('bar').value = set.games;
-  $('days').textContent = `${set.first === set.last ? `All from ${day(set.first)}` : `From ${day(set.first)} to ${day(set.last)}`}. Last set added ${day(set.added)}.`;
-  $('sum').textContent = `${num(set.games)} games in ${set.packs.length} ${set.packs.length === 1 ? 'pack' : 'packs'}, ${size(total)} in all.`;
-  $('save').textContent = `Download everything (${size(total)})`; $('all').hidden = false;
-  for (const p of [...set.packs].reverse()) {
-    const r = $('packs').tBodies[0].insertRow();
-    for (const x of [new Date(`${p.first}T12:00`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), p.first === p.last ? day(p.first) : `${day(p.first)} to ${day(p.last)}`, num(p.games), size(p.bytes + p.list)]) r.insertCell().textContent = x;
-    const c = r.insertCell(); for (const [end, label] of [['.rrp', 'Pack'], ['.rrp.json', 'List']]) { const a = c.appendChild(document.createElement('a')); a.href = `replays/${p.name}${end}`; a.download = p.name + end; a.textContent = label; c.append(' '); }
-  }
-  const folder = !!window.showDirectoryPicker; let stopped = null;
-  const got = () => { try { return JSON.parse(localStorage.getItem('saved-packs')) ?? []; } catch { return []; } };
-  const keep = (l) => { try { localStorage.setItem('saved-packs', JSON.stringify(l)); } catch {} };
-  $('how').textContent = folder ? 'You choose a folder. If it stops, choose the same folder again and only the missing files are loaded.' : 'Your browser saves the files one by one and may ask to allow several downloads. This page remembers what it saved and goes on from there.';
-  $('again').hidden = folder || !got().length; $('again').onclick = () => { keep([]); $('again').hidden = true; $('said').textContent = 'The next download saves every file.'; };
-  $('save').onclick = async () => {
-    let dir = null; if (folder) { try { dir = await showDirectoryPicker({ mode: 'readwrite' }); } catch { return; } }
-    stopped = new AbortController(); $('save').disabled = true; $('stop').hidden = false;
-    let done = 0, skipped = 0, bytes = 0, at = '';
-    try {
-      for (const f of files) {
-        at = f.name;
-        const there = dir ? await dir.getFileHandle(f.name).then((h) => h.getFile()).then((x) => x.size === f.bytes, () => false) : got().includes(f.name);
-        if (there) skipped++;
-        else {
-          const r = await fetch(`replays/${f.name}`, { signal: stopped.signal }); if (!r.ok) throw new Error(`${r.status}`);
-          if (dir) await r.body.pipeTo(await (await dir.getFileHandle(f.name, { create: true })).createWritable(), { signal: stopped.signal });
-          else { const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); keep([...got(), f.name]); await new Promise((ok) => setTimeout(ok, 400)); }
-        }
-        done++; bytes += f.bytes; $('said').textContent = `${num(done)} of ${num(files.length)} files, ${size(bytes)} of ${size(total)}.`;
-      }
-      $('said').textContent = `Done. ${num(files.length - skipped)} files saved${skipped ? `, ${num(skipped)} were there already` : ''}.`;
-    } catch (e) {
-      $('said').textContent = stopped.signal.aborted ? `Stopped after ${num(done)} of ${num(files.length)} files. Press the button to go on.` : `${at} could not be saved. Press the button to go on.`;
-    }
-    $('save').disabled = false; $('stop').hidden = true; $('again').hidden = folder || !got().length;
-  };
-  $('stop').onclick = () => stopped.abort();
-}
-</script>
 </html>

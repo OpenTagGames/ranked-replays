@@ -4,6 +4,8 @@ The page and the tools read it with `docs/lib/replay.js` (browser and Node) and 
 
 A pack (`.rrp`) is up to 100 games, one after the other. The list beside it (`.rrp.json`) has one row a game: number of the game, day, map, mode, seconds, captures of red, captures of blue, first byte, size in bytes, players, 1 if the game was declared void. A player is: name, lasting number, team (1 red, 2 blue), rating before, rating after, tier, part of the tier. A web page fetches one game with a `Range` request for these bytes, about 80 kB.
 
+The zips of the months have each game as a file of its own, with the same bytes as in a pack. `games.csv` beside them is the list.
+
 ## One game
 
 | Bytes | What |
