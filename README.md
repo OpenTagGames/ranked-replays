@@ -20,6 +20,7 @@ All 71,557 ranked games of the classic flag game from 7 March to 15 December 202
 Unpack the zip, open the [replay viewer](https://opentaggames.github.io/replay-viewer/) and drop any game from the folder `replays` on it to watch it.
 
 - **Look for a game or a player:** [the table of all games](https://github.com/OpenTagGames/ranked-replays/releases/download/all-games/ranked-replays-all-games.csv) (15 MB, CSV) opens in any spreadsheet and says which zip and file each game is in.
+- **Names, ranks and ratings:** [the table of all players](https://github.com/OpenTagGames/ranked-replays/releases/download/all-games/ranked-replays-players.zip) (9 MB, a zipped CSV) has one row for each player of each game, with the name, the team, the rank and the rating before and after it. The same names and ratings are inside every replay: `game["head"]["meta"]["players"]`.
 - **Only your own games:** run `python3 games.py --player "your name"` in the unpacked folder. To search several zips at once, put [games.py](https://opentaggames.github.io/ranked-replays/games.py) beside them and run the same line there.
 - **Everything with one command** on a Mac or Linux, 5.44 GB in all. If it stops, run it again and it goes on from there.
 
