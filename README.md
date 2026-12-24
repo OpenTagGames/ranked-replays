@@ -30,10 +30,16 @@ for m in 2026-03 2026-04 2026-05 2026-06 2026-07 2026-08 2026-09 2026-10 2026-11
 
 ## The original replay files, without the chat
 
-These are the game's own files (`.ndjson.gz`), line for line as the game wrote them. Only the chat, the session numbers and the server addresses are taken out. Names, account numbers, ranks, flairs, sounds and the time of day are all in them. They are about five times as large as the packed files above. The other months follow as they are ready.
+These are the game's own files (`.ndjson.gz`), line for line as the game wrote them. Only the chat, the session numbers and the server addresses are taken out. Names, account numbers, ranks, flairs, sounds and the time of day are all in them. They are about five times as large as the packed files above. 
 
 | Month | Games | Size | |
 |---|---|---|---|
+| March 2026, part A | 5,302 | 1.93 GB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-03/ranked-replays-original-2026-03-a.zip) |
+| March 2026, part B | 1,162 | 430 MB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-03/ranked-replays-original-2026-03-b.zip) |
+| April 2026, part A | 5,265 | 1.93 GB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-04/ranked-replays-original-2026-04-a.zip) |
+| April 2026, part B | 1,695 | 628 MB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-04/ranked-replays-original-2026-04-b.zip) |
+| May 2026, part A | 5,267 | 1.93 GB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-05/ranked-replays-original-2026-05-a.zip) |
+| May 2026, part B | 2,565 | 950 MB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-05/ranked-replays-original-2026-05-b.zip) |
 | June 2026, part A | 5,274 | 1.93 GB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-06/ranked-replays-original-2026-06-a.zip) |
 | June 2026, part B | 2,572 | 936 MB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-06/ranked-replays-original-2026-06-b.zip) |
 | July 2026, part A | 5,226 | 1.93 GB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-07/ranked-replays-original-2026-07-a.zip) |
