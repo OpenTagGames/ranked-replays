@@ -28,6 +28,14 @@ Unpack the zip, open the [replay viewer](https://opentaggames.github.io/replay-v
 for m in 2026-03 2026-04 2026-05 2026-06 2026-07 2026-08 2026-09 2026-10 2026-11 2026-12; do curl -fL -C - -O https://github.com/OpenTagGames/ranked-replays/releases/download/replays-$m/ranked-replays-$m.zip; done
 ```
 
+## The original replay files, without the chat
+
+These are the game's own files (`.ndjson.gz`), line for line as the game wrote them. Only the chat, the session numbers and the server addresses are taken out. Names, account numbers, ranks, flairs, sounds and the time of day are all in them. They are about five times as large as the packed files above. The other months follow as they are ready.
+
+| Month | Games | Size | |
+|---|---|---|---|
+| December 2026 (so far) | 3,319 | 1.22 GB | [Download](https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-12/ranked-replays-original-2026-12.zip) |
+
 ## What is in here
 
 | Where | What |
@@ -46,7 +54,7 @@ game = unpack(open(glob('replays/*/*.rrp')[0], 'rb').read())
 print(game['head']['day'], game['head']['map']['info']['name'], len(game['lines']))
 ```
 
-Games that also stand in [ranked-games](https://github.com/OpenTagGames/ranked-games) have the same number here, and players have the same lasting number. Both collections have the players' names. Chat, account numbers and session numbers are not in here.
+Games that also stand in [ranked-games](https://github.com/OpenTagGames/ranked-games) have the same number here, and players have the same lasting number. Both collections have the players' names. Chat is in none of the files; the packed files (`.rrp`) also leave out account numbers and session numbers.
 
 ## Licence
 

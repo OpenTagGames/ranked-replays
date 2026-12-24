@@ -49,6 +49,13 @@ td .go { min-height: 44px; } td:last-child { text-align: right; padding-right: 0
     <p>Names, ranks and ratings: <a href="https://github.com/OpenTagGames/ranked-replays/releases/download/all-games/ranked-replays-players.zip">the table of all players</a> (9 MB, a zipped CSV) has one row for each player of each game, with the name, the team, the rank and the rating before and after it. The same names and ratings are inside every replay.</p>
     <p>Only your own games: run <code>python3 games.py --player "your name"</code> in the unpacked folder. To search several zips at once, put <a href="games.py" download>games.py</a> beside them and run the same line there.</p>
   </section>
+  <section id="originals">
+    <h2>The original replay files, without the chat</h2>
+    <p>These are the game's own files (.ndjson.gz), line for line as the game wrote them. Only the chat, the session numbers and the server addresses are taken out. Names, account numbers, ranks, flairs, sounds and the time of day are all in them. They are about five times as large as the packed files above. The other months follow as they are ready.</p>
+    <div class="wide"><table><thead><tr><th>Month</th><th>Games</th><th>Size</th><th></th></tr></thead><tbody>
+      <tr><td>December 2026 (so far)</td><td>3,319</td><td>1.22 GB</td><td><a class="go" href="https://github.com/OpenTagGames/ranked-replays/releases/download/originals-2026-12/ranked-replays-original-2026-12.zip" aria-label="Download the original files of December 2026 (so far)">Download</a></td></tr>
+    </tbody></table></div>
+  </section>
   <section>
     <h2>Everything with one command</h2>
     <p>This works on a Mac and on Linux. If it stops, run it again and it goes on from there.</p>
@@ -62,7 +69,7 @@ td .go { min-height: 44px; } td:last-child { text-align: right; padding-right: 0
     <h2>For your own programs</h2>
     <p>Each game is one .rrp file with every position, speed and key. The zip has <code>replay.py</code>, which reads it in Python without other packages. The <a href="https://github.com/OpenTagGames/ranked-replays/blob/main/FORMAT.md">format</a> is explained on one page.</p>
   </section>
-  <footer>CC BY 4.0 as far as it is ours. Chat and account numbers are not in here. An unofficial fan project, not made by the makers of the game.</footer>
+  <footer>CC BY 4.0 as far as it is ours. Chat is in none of the files. An unofficial fan project, not made by the makers of the game.</footer>
   <footer id="pages"><a href="https://opentaggames.github.io/map-finder/">Map finder</a> <a href="https://classic-map-editor.pages.dev">Map editor</a> <a href="https://opentaggames.github.io/flag-texture-packs/">Texture packs</a> <a href="https://opentaggames.github.io/ranked-games/">Ranked games</a> <a aria-current="page">Ranked replays</a> <a href="https://opentaggames.github.io/replay-viewer/">Replay viewer</a> <a href="https://opentaggames.github.io/rolling-flags/">Rolling flags in TypeScript</a> <a href="https://opentaggames.github.io/rolling-flags-rs/">Rolling flags in Rust</a> <a href="https://github.com/OpenTagGames">Code on GitHub</a></footer>
 </main>
 </html>
